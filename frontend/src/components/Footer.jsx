@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="container footer-inner">
         <div>
           <div className="brand">
-            <span className="brand-mark">R</span>
+            <img src="/logo.png" alt="Roundtable logo" className="brand-logo" />
             <span>Roundtable</span>
           </div>
           <p className="muted" style={{ maxWidth: "360px", marginTop: "10px" }}>

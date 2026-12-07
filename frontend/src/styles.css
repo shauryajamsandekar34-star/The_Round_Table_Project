@@ -178,11 +178,20 @@ select:focus {
   height: 32px;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-sm);
   border: 1px solid var(--accent-strong);
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
   color: var(--accent);
   font-weight: 800;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
 }
 
 .nav-links {

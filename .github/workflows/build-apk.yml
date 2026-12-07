@@ -37,8 +37,8 @@ jobs:
       - name: Install frontend dependencies and build
         working-directory: frontend
         env:
-          VITE_API_BASE_URL: ${{ github.event.inputs.api_base_url || vars.VITE_API_BASE_URL || 'https://roundtable-backend-nzjg.onrender.com' }}
-          VITE_WS_URL: ${{ github.event.inputs.ws_url || vars.VITE_WS_URL || 'wss://roundtable-backend-nzjg.onrender.com/ws' }}
+          VITE_API_BASE_URL: ${{ github.event.inputs.api_base_url || vars.VITE_API_BASE_URL || 'https://roundtable-backend-l71l.onrender.com' }}
+          VITE_WS_URL: ${{ github.event.inputs.ws_url || vars.VITE_WS_URL || 'wss://roundtable-backend-l71l.onrender.com/ws' }}
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
