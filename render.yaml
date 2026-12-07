@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: roundtable-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: TRANSLATION_PROVIDER
+        value: auto
+      - key: MYMEMORY_ENABLED
+        value: "true"
+      - key: RAZORPAY_TEST_MODE
+        value: "true"
+      - key: FIREBASE_PROJECT_ID
+        value: roundtable-78095

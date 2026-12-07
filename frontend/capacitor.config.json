@@ -1,0 +1,8 @@
+{
+  "appId": "com.roundtable.captions",
+  "appName": "Roundtable",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

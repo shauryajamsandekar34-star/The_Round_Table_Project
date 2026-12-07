@@ -2,15 +2,27 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBkjuPeOTBE82ZDJkFcN9aonFdnpGhR90I",
-  authDomain: "roundtable-78095.firebaseapp.com",
-  projectId: "roundtable-78095",
-  storageBucket: "roundtable-78095.firebasestorage.app",
-  messagingSenderId: "96873946216",
-  appId: "1:96873946216:web:d304fffe1bdf7c963f2fdd",
-  measurementId: "G-H8488FRZ5N"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || "",
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || "",
 };
 
-const app = initializeApp(firebaseConfig);
+export const isFirebaseConfigured = Boolean(
+  firebaseConfig.apiKey &&
+    firebaseConfig.authDomain &&
+    firebaseConfig.projectId &&
+    firebaseConfig.appId
+);
 
-export const auth = getAuth(app);
+let authInstance = null;
+
+if (isFirebaseConfigured) {
+  const app = initializeApp(firebaseConfig);
+  authInstance = getAuth(app);
+}
+
+export const auth = authInstance;
