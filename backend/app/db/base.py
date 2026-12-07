@@ -17,6 +17,14 @@ class Base(DeclarativeBase):
 def normalize_async_database_url(database_url: str) -> str:
     """Normalize Neon/Supabase/Render Postgres URLs for SQLAlchemy asyncpg."""
     url = database_url.strip()
+    if url.startswith("psql "):
+        url = url[5:].strip()
+    if len(url) >= 2 and (
+        (url[0] == "'" and url[-1] == "'")
+        or (url[0] == '"' and url[-1] == '"')
+    ):
+        url = url[1:-1].strip()
+
     if url.startswith("postgres://"):
         url = "postgresql+asyncpg://" + url[len("postgres://") :]
     elif url.startswith("postgresql://") and "+asyncpg" not in url:

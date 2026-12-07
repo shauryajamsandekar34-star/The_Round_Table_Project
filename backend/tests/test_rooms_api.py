@@ -67,3 +67,11 @@ def test_expired_room_is_automatically_ended_and_blocks_join(client):
     assert meta.status_code == 200
     assert meta.json()["is_active"] is False
     assert meta.json()["remaining_seconds"] == 0
+
+
+def test_normalize_neon_psql_and_quoted_database_urls():
+    from app.db.base import normalize_async_database_url
+
+    raw = "psql 'postgresql://user:pass@ep-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'"
+    normalized = normalize_async_database_url(raw)
+    assert normalized == "postgresql+asyncpg://user:pass@ep-1.aws.neon.tech/neondb?ssl=require"
