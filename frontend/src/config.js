@@ -9,6 +9,9 @@ export const WS_BASE_URL = (
 
 export const RAZORPAY_KEY_ID = import.meta.env.VITE_RAZORPAY_KEY_ID || "";
 
+export const GOOGLE_WEB_CLIENT_ID =
+  import.meta.env.VITE_GOOGLE_WEB_CLIENT_ID || "";
+
 export const LANGUAGES = [
   { code: "en", speech: "en-IN", label: "English", native: "English" },
   { code: "hi", speech: "hi-IN", label: "Hindi", native: "हिन्दी" },

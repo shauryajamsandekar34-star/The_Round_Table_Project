@@ -27,8 +27,6 @@ export default function SignupPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.());
-
   if (user) {
     return <Navigate to="/dashboard" replace />;
   }
@@ -85,20 +83,16 @@ export default function SignupPage() {
           </div>
         )}
 
-        {!isNativeApp && (
-          <>
-            <button
-              type="button"
-              className="btn full"
-              onClick={handleGoogle}
-              disabled={loading || !isFirebaseConfigured}
-            >
-              Continue with Google
-            </button>
+        <button
+          type="button"
+          className="btn full"
+          onClick={handleGoogle}
+          disabled={loading || !isFirebaseConfigured}
+        >
+          Continue with Google
+        </button>
 
-            <div className="divider-text"><span>or register with email</span></div>
-          </>
-        )}
+        <div className="divider-text"><span>or register with email</span></div>
 
         <form onSubmit={handleSubmit} className="form-stack">
           <label className="field">

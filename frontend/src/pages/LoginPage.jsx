@@ -30,8 +30,6 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
-  const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.());
-
   if (user) {
     return <Navigate to={from} replace />;
   }
@@ -98,7 +96,7 @@ export default function LoginPage() {
           </div>
         )}
 
-        {!forgotMode && !isNativeApp && (
+        {!forgotMode && (
           <>
             <button
               type="button"
